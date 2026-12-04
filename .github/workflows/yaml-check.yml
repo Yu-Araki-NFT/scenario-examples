@@ -1,0 +1,38 @@
+name: YAML Syntax Check
+
+on:
+  pull_request:
+    paths:
+      - '**/*.yaml'
+      - '**/*.yml'
+
+jobs:
+  yaml-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate YAML files
+        run: |
+          python - <<'PY'
+          import pathlib
+          import yaml
+
+          for file in pathlib.Path(".").rglob("*"):
+              if file.suffix not in (".yaml", ".yml"):
+                  continue
+              if ".git" in file.parts:
+                  continue
+
+              print(f"Checking: {file}")
+              with file.open(encoding="utf-8") as f:
+                  yaml.safe_load_all(f).__iter__()
+                  list(yaml.safe_load_all(file.read_text(encoding="utf-8")))
+
+          print("All YAML files are valid!")
+          PY
