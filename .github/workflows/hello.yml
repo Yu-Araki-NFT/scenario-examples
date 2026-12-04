@@ -1,1 +1,14 @@
+name: hello world
 
+# トリガー
+on: pull_request
+
+# ジョブごとに実行環境が構築されて、ジョブ内に定義されたステップが実行される
+jobs:
+  build:
+    name: greeting
+    runs-on: ubuntu-latest　# 実行環境
+
+    # コマンドやActionsなど実際の処理内容を記述する
+    steps:
+      - run: echo "Hello World"
